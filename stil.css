@@ -1,0 +1,52 @@
+button, #oyunBitti {
+  width: 98px;
+  height: 50px;
+  font-size: 15px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.arac {
+  width: 40px;
+  height: 70px;
+  border-radius: 8px;
+  position: absolute;
+}
+.cam {
+  width: 30px;
+  height: 10px;
+  left: 5px;
+  background: lightblue;
+  position: absolute;
+}
+.far {
+  width: 30px;
+  height: 4px;
+  left: 5px;
+  position: absolute;
+  background: linear-gradient(to right, yellow 0px, yellow 5px, transparent 5px, transparent 25px, yellow 25px, yellow 30px);
+}
+.stopLambasi {
+  width: 30px;
+  height: 4px;
+  left: 5px;
+  position: absolute;
+  background: linear-gradient(to right, darkred 0px, darkred 7px, transparent 7px, transparent 23px, darkred 23px, darkred 30px);
+}
+.tavan {
+  width: 30px;
+  height: 40px;
+  left: 5px;
+  position: absolute;
+  background: black;
+}
+.tabela {
+  width: fit-content;
+  font-size: 24px;
+  font-weight: bold;
+  color: turquoise;
+  background: #222;
+  border: 3px solid yellow;
+  border-radius: 10px;
+  padding: 8px 16px;
+}
