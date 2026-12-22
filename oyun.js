@@ -1,24 +1,31 @@
 let konum = 130;
-let dusmanTop = 0;
-let dusmanLeft = 130;
-let dusman2Top = -250;
-let dusman2Left = 230;
+
 let skor = 0;
 let rekor = 0;
 let hiz = 5;
+
 let cizgiKonum = 0;
+
 let oyunDuruk = false;
+
 let sagInterval = null;
 let solInterval = null;
-let dusmanDongu = setInterval(asagiIn, 30);
-let dusman2Dongu = setInterval(asagiIn2, 30);
+
+let dusmanDongu = setInterval(function() { dusmanIn(mavi, "dusman"); }, 30);
+let dusman2Dongu = setInterval(function() { dusmanIn(yesil, "dusman2"); }, 30);
+
 let cizgiDongu = setInterval(cizgiHareket, 30);
+
+let mavi = { left: 130, top: 0, };
+let yesil = { left: 230, top: -250};
+
+
 
 function sagGit() {
   if (!oyunDuruk) {
     if (konum < 250) {
       konum += 20;
-      document.getElementById("araba").style.left = konum + "px";
+      leftYaz("araba", konum);
     }}}
 
 function sagBasla() {
@@ -36,7 +43,7 @@ function solGit() {
   if (!oyunDuruk) {
     if (konum > 10) {
       konum -= 20;
-      document.getElementById("araba").style.left = konum + "px";
+      leftYaz("araba", konum);
     }}}
 
 function solBasla() {
@@ -50,40 +57,33 @@ function solDur() {
   clearInterval(solInterval);
 }
 
+function topYaz(id, deger) {
+  document.getElementById(id).style.top = deger + "px";
+}
+
+function leftYaz(id, deger) {
+  document.getElementById(id).style.left = deger + "px";
+}
+
 function puanVer() {
   skor++;
   hiz += 0.25;
   document.getElementById("skor").textContent = skor;
 }
-    
-function asagiIn() {
-  dusmanTop += hiz;
+
+function dusmanIn(d, id) {
+  d.top += hiz;
   
-  if (dusmanTop > 500) {
-    dusmanTop = 0;
-    dusmanLeft = Math.floor(Math.random() * 250);
-    document.getElementById("dusman").style.left = dusmanLeft + "px";
+  if (d.top > 500) {
+    d.top = 0;
+    d.left = Math.floor(Math.random() * 250);
+    
+    leftYaz(id, d.left);
 
     puanVer();
   }
       
-  document.getElementById("dusman").style.top = dusmanTop + "px";
-
-  carpismaKontrol();
-}
-
-function asagiIn2() {
-  dusman2Top += hiz;
-  
-  if (dusman2Top > 500) {
-    dusman2Top = 0;
-    dusman2Left = Math.floor(Math.random() * 250);
-    document.getElementById("dusman2").style.left = dusman2Left + "px";
-
-    puanVer();
-  }
-  
-  document.getElementById("dusman2").style.top = dusman2Top + "px";
+  topYaz(id, d.top);
 
   carpismaKontrol();
 }
@@ -96,16 +96,16 @@ function cizgiHareket() {
     
 function carpismaKontrol() {
   let maviCarpti = 
-    konum < dusmanLeft + 40 &&
-    konum + 40 > dusmanLeft &&
-    400 < dusmanTop + 70 &&
-    470 > dusmanTop;
+    konum < mavi.left + 40 &&
+    konum + 40 > mavi.left &&
+    400 < mavi.top + 70 &&
+    470 > mavi.top;
   
   let yesilCarpti = 
-    konum < dusman2Left + 40 &&
-    konum + 40 > dusman2Left &&
-    400 < dusman2Top + 70 &&
-    470 > dusman2Top;
+    konum < yesil.left + 40 &&
+    konum + 40 > yesil.left &&
+    400 < yesil.top + 70 &&
+    470 > yesil.top;
   
   if (maviCarpti || yesilCarpti) {
     clearInterval(dusmanDongu);
@@ -129,22 +129,24 @@ function yenidenBaslat() {
   clearInterval(cizgiDongu);
 
   konum = 130;
-  dusmanTop = 0;
-  dusman2Top = -250;
+  mavi.top = 0;
+  yesil.top = -250;
+  mavi.left = 130;
+  yesil.left = 230;
   skor = 0;
   hiz = 5;
   cizgiKonum = 0;
-  dusmanLeft = 130;
-  dusman2Left = 230;
   oyunDuruk = false;
   
-  document.getElementById("dusman").style.left = 130 + "px";
-  document.getElementById("dusman2").style.left = 230 + "px";
-  document.getElementById("skor").textContent = skor;
-  document.getElementById("araba").style.left = 130 + "px";
+  leftYaz("dusman", mavi.left);
+  leftYaz("dusman2", yesil.left);
+  leftYaz("araba", konum);
   
-  dusmanDongu = setInterval(asagiIn, 30);
-  dusman2Dongu = setInterval(asagiIn2, 30);
+  document.getElementById("skor").textContent = skor;
+  
+  dusmanDongu = setInterval(function() { dusmanIn(mavi, "dusman"); }, 30);
+  dusman2Dongu = setInterval(function() {dusmanIn(yesil, "dusman2"); }, 30);
+  
   cizgiDongu = setInterval(cizgiHareket, 30);
 }
 
