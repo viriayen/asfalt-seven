@@ -1,44 +1,50 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" href="stil.css">
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="stil.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asfalt Seven</title>
 </head>
 <body>
-  <div style="width: 360px; margin: 0 auto; text-align: center;">
+  <div id="oyun">
     <h1>Asfalt Seven</h1>
-  <div style="display: flex; gap: 10px; justify-content: center;">
+    
+  <div id="tabelaDis">
     <p class="tabela">Skor: 
       <span id="skor">0</span>
     </p>
+    
     <p class="tabela">Rekor: 
       <span id="rekor">0</span>
     </p>
   </div>
   
-  <div style="width: 360px; background: lightgreen; position: relative;">
-    <div style="width: 300px; height: 500px; background: #444; position: relative; overflow: hidden; margin-left: 24px; border-left: 6px solid yellow; border-right: 6px solid yellow;">
-    <div id="cizgi" style="width: 6px; height: 500px; background: repeating-linear-gradient(to bottom, white 0px, white 30px, transparent 30px, transparent 60px); position: absolute; left: 147px; background-size: 6px 60px;"></div>
-    <div id="araba" class="arac" style="background: red; left: 130px; top: 400px;">
-      <div class="cam" style="top: 5px;"></div>
-      <div class="far" style="top: 0px;"></div>
-      <div class="stopLambasi" style="bottom: 0px;"></div>
-      <div class="tavan" style="top: 20px;"></div>
-    </div>
-    <div id="dusman" class="arac" style="background: blue; left: 130px; top: 0px;">
-      <div class="cam" style="bottom: 5px;"></div>
-      <div class="far" style="bottom: 0px;"></div>
-      <div class="stopLambasi" style="top: 0px;"></div>
-      <div class="tavan" style="bottom: 20px;"></div>
-    </div>
-    <div id="dusman2" class="arac" style="background: green; left: 230px; top: -250px;">
-      <div class="cam" style="bottom: 5px;"></div>
-      <div class="far" style="bottom: 0px;"></div>
-      <div class="stopLambasi" style="top: 0px;"></div>
-      <div class="tavan" style="bottom: 20px;"></div>
-    </div>
-    <div id="oyunBitti" style="position: absolute; top: 200px; left: 0; width: 300px; color: yellow; text-align: center; font-size: 30px; display: none;">OYUN BİTTİ!</div>
+  <div id="cimen">
+    <div id="yol">
+    <div id="cizgi"></div>
+      <div id="araba" class="arac">
+        <div class="cam" style="top: 5px;"></div>
+        <div class="far" style="top: 0px;"></div>
+        <div class="stopLambasi" style="bottom: 0px;"></div>
+        <div class="tavan" style="top: 20px;"></div>
+      </div>
+      
+      <div id="dusman" class="arac">
+        <div class="cam" style="bottom: 5px;"></div>
+        <div class="far" style="bottom: 0px;"></div>
+        <div class="stopLambasi" style="top: 0px;"></div>
+        <div class="tavan" style="bottom: 20px;"></div>
+      </div>
+      
+      <div id="dusman2" class="arac">
+        <div class="cam" style="bottom: 5px;"></div>
+        <div class="far" style="bottom: 0px;"></div>
+        <div class="stopLambasi" style="top: 0px;"></div>
+        <div class="tavan" style="bottom: 20px;"></div>
+      </div>
+      
+      <div id="oyunBitti">OYUN BİTTİ!</div>
     </div>
   </div>
   
