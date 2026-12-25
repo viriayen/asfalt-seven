@@ -100,6 +100,38 @@ button, #oyunBitti {
   top: -250px;
 }
 
+.dusmanArac .cam {
+  bottom: 5px;
+}
+
+.dusmanArac .far {
+  bottom: 0px;
+}
+
+.dusmanArac .stopLambasi {
+  top: 0px;
+}
+
+.dusmanArac .tavan {
+  bottom: 20px;
+}
+
+#araba .cam {
+  top: 5px;
+}
+
+#araba .far {
+  top: 0px;
+}
+
+#araba .stopLambasi {
+  bottom: 0px;
+}
+
+#araba .tavan {
+  top: 20px;
+}
+
 #oyunBitti {
   position: absolute;
   top: 200px;
