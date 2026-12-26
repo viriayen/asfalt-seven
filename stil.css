@@ -1,4 +1,4 @@
-button, #oyunBitti {
+button {
   width: 98px;
   height: 50px;
   font-size: 15px;
@@ -141,6 +141,8 @@ button, #oyunBitti {
   text-align: center;
   font-size: 30px;
   display: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 #oyun {
