@@ -1,7 +1,9 @@
 let konum = 130;
 
 let skor = 0;
-let rekor = 0;
+let rekor = Number(localStorage.getItem("rekor"));
+document.getElementById("rekor").textContent = rekor;
+
 let hiz = 5;
 
 let cizgiKonum = 0;
@@ -93,19 +95,18 @@ function cizgiHareket() {
   
   document.getElementById("cizgi").style.backgroundPositionY = cizgiKonum + "px";
 }
+
+function carptiMi (d) {
+  return konum < d.left + 40 &&
+    konum + 40 > d.left &&
+    400 < d.top + 70 &&
+    470 > d.top;
+}
     
 function carpismaKontrol() {
-  let maviCarpti = 
-    konum < mavi.left + 40 &&
-    konum + 40 > mavi.left &&
-    400 < mavi.top + 70 &&
-    470 > mavi.top;
+  let maviCarpti = carptiMi(mavi);
   
-  let yesilCarpti = 
-    konum < yesil.left + 40 &&
-    konum + 40 > yesil.left &&
-    400 < yesil.top + 70 &&
-    470 > yesil.top;
+  let yesilCarpti = carptiMi(yesil);
   
   if (maviCarpti || yesilCarpti) {
     clearInterval(dusmanDongu);
@@ -116,6 +117,8 @@ function carpismaKontrol() {
 
     if (skor > rekor) {
       rekor = skor;
+      localStorage.setItem("rekor", rekor);
+      
       document.getElementById("rekor").textContent = skor;
     }
 
