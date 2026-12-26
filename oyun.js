@@ -69,7 +69,11 @@ function leftYaz(id, deger) {
 
 function puanVer() {
   skor++;
-  hiz += 0.25;
+  
+  if (hiz < 15) {
+    hiz += 0.25;
+  }
+  
   document.getElementById("skor").textContent = skor;
 }
 
@@ -77,7 +81,7 @@ function dusmanIn(d, id) {
   d.top += hiz;
   
   if (d.top > 500) {
-    d.top = 0;
+    d.top = -70;
     d.left = Math.floor(Math.random() * 250);
     
     leftYaz(id, d.left);
