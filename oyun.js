@@ -70,6 +70,7 @@ function leftYaz(id, deger) {
 }
 
 function puanVer() {
+  skorSesi.play();
   skor++;
   
   if (hiz < 13) {
@@ -126,6 +127,8 @@ function carpismaKontrol() {
     clearInterval(dusman2Dongu);
     clearInterval(dusman3Dongu);
     clearInterval(cizgiDongu);
+
+    carpmaSesi.play();
     
     oyunDuruk = true;
 
